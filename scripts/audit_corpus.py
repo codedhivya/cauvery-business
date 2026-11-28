@@ -41,41 +41,48 @@ SECTOR_KEYWORDS = {
     # Multi-sector pieces first: otherwise a single company name in the filename
     # ('azad', 'sbi') claims a dashboard that covers four unrelated sectors.
     "_cross-sector": ["multisector", "multico", "ranker", "cross_sector", "sector_analysis", "tatacomm_netweb",
-                      "powerproxy", "india_pv", "grasim", "recentipos", "top8", "sterlite_wabag", "three_stock"],
+                      "powerproxy", "india_pv", "grasim", "recentipos", "top8", "sterlite_wabag", "three_stock",
+                      "businessmodel", "sectoraletfs", "nifty50", "standoutmovers", "ipo_tracker", "top_gainers", "ai_infra"],
     "capital-markets": ["bse", "mcx", "cdsl", "broking", "angelone", "groww", "amc", "edelweiss",
-                        "ipo_fund", "uti_nippon", "kfintech", "cams", "_nse"],
-    "banking": ["bank", "sbi", "psu", "sfb", "idbi", "bom_ib", "fcnr"],
+                        "ipo_fund", "uti_nippon", "kfintech", "cams", "_nse", "capitalmarket"],
+    "banking": ["bank", "sbi", "psu", "sfb", "idbi", "bom_ib", "fcnr", "tmb_iob"],
     # note: "rec" alone would match "Recycling"; use the paired filename form instead
-    "nbfc-hfc": ["nbfc", "hfc", "pfc_rec", "ireda", "jiofinancial", "jio_financial", "mfi", "microfin", "muthoot"],
-    "insurance": ["insurance", "lic", "life_insurance", "hdfc_icici"],
+    "nbfc-hfc": ["nbfc", "hfc", "pfc_rec", "ireda", "jiofinancial", "jio_financial", "mfi", "microfin", "muthoot", "iiflfinance", "moneyview", "spandana", "tatainvestment"],
+    "insurance": ["insurance", "_lic", "life_insurance", "hdfc_icici", "irdai"],
     # note: bare "ipo" over-matches — a hospital IPO is pharma-health and a solar IPO is
     # power-energy. Only IPO *funds* and IPO-market reports belong here.
-    "it-services": ["it_services", "tcs", "hcl", "infoedge", "fractal", "itservices"],
+    "it-services": ["it_services", "tcs", "hcltech", "infoedge", "fractal", "itservices", "it_rally"],
     "pharma-health": ["pharma", "drreddys", "medtech", "hospital", "gland", "generic",
-                      "laurus", "neuland", "divislabs", "lupin", "cipla", "torrent", "cupid", "symbiotec"],
+                      "laurus", "neuland", "divislabs", "lupin", "cipla", "torrent", "cupid", "symbiotec",
+                      "caplin", "zydus", "aurobindo", "divislab", "emcure", "senores", "alembic"],
     "auto": ["2w", "tvsmotor", "bajajauto", "auto_spares", "tyre", "battery", "pv_sector",
-             "heromoto", "eichermotors", "maruti", "mahindra", "sansera", "ather", "motherson", "auto_sector", "shardamotor", "sharda_motor"],
-    "metals": ["steel", "aluminium", "vedanta", "nalco", "hindalco", "tatasteel"],
+             "heromoto", "eichermotors", "maruti", "mahindra", "sansera", "ather", "motherson", "auto_sector", "shardamotor", "sharda_motor",
+             "studds", "tatamotors", "autoancillaries", "exide"],
+    "metals": ["steel", "aluminium", "vedanta", "nalco", "hindalco", "tatasteel", "copper", "welspun"],
     "cement": ["cement", "ultratech"],
-    "chemicals": ["chemical", "himadri", "pvc", "paint", "fertilizer", "recycling", "cropchem"],
+    "chemicals": ["chemical", "himadri", "pvc", "paint", "fertilizer", "recycling", "cropchem", "pipeindustries"],
     "power-energy": ["power", "solar", "acme", "emmvee", "oilgas", "omc", "ril", "adani_power",
-                     "iex", "ongc", "coalindia", "ntpc", "waaree", "junipergreen", "thermal"],
+                     "iex", "ongc", "coalindia", "ntpc", "waaree", "junipergreen", "thermal",
+                     "suzlon", "adani", "cpcl", "indianoil", "reliance", "sjvn"],
     "capital-goods": ["bhel", "defence", "railway", "mtar", "inox", "ems", "cables", "polycab",
                       "shaily", "shaktipumps", "pacedigitek", "syrma", "dixon", "kaynes",
-                      "_lt_", "larsen", "gevernova", "apar", "siemens", "abb", "hitachi", "rvnl", "aeroflex"],
+                      "_lt_", "larsen", "gevernova", "apar", "siemens", "abb", "hitachi", "rvnl", "aeroflex",
+                      "mazagon", "shilchar", "aequs", "indomim", "omnitech", "titagarh", "wabag", "zentech", "zetwerk"],
     "consumer": ["dmart", "fmcg", "alcobev", "sugar", "dairy", "textile", "nitinspinners",
                  "v2retail", "abfashion", "gold", "amusement", "hotel", "india-hotels",
-                 "itc_hul", "balrampur", "jewellery", "augmont"],
+                 "itc_hul", "balrampur", "jewellery", "augmont", "jyothy", "milkymist", "avenue",
+                 "breweries", "varun", "cocacola", "kprmill"],
     # REIT/InvIT is an asset class, not an industry — matched before infra-realty,
     # since dict order decides and an InvIT often holds transmission or roads.
-    "reit-invit": ["reit", "invit"],
+    "reit-invit": ["reit", "invit", "capitalinfratrust"],
     "infra-realty": ["realestate", "ports", "realty", "developer"],
     "logistics": ["shadowfax", "delhivery", "bluedart", "blue_dart", "vrl", "tci_express",
                   "concor", "logistic", "courier", "3pl", "last_mile"],
-    "telecom": ["telecom", "airtel"],
-    "new-age": ["eternal", "zomato", "blinkit", "swiggy", "meesho", "nykaa", "urban_co", "newage"],
+    "telecom": ["telecom", "airtel", "jioplatforms", "netweb", "vodafone"],
+    "new-age": ["eternal", "zomato", "blinkit", "swiggy", "meesho", "nykaa", "urban_co", "newage", "urbancompany", "lenskart", "firstcry"],
     # Not company evaluation: news digests, macro/thematic pieces, and site furniture.
-    "_excluded": ["market_breaking", "carrytrade", "macro_analysis", "glossary", "usdebt", "aibubble"],
+    "_excluded": ["market_breaking", "carrytrade", "macro_analysis", "glossary", "usdebt", "aibubble",
+                  "repo_rate", "reporate", "fpi_flows", "skhynix", "yield_shock", "raising_young", "wealth_habits", "working_capital"],
 }
 
 # Finance terms worth noticing if a sector file doesn't define them.
@@ -164,8 +171,24 @@ def unnamed_categories():
     return [(sec + ".md", cat, "") for sec, cat in bc.unnamed()]
 
 
+# Filenames whose keywords collide with a different sector's. Checked before the
+# keyword table, so a collision is fixed here rather than by reordering sectors.
+OVERRIDES = {
+    "shyam_metalics": "metals",       # "lic" inside "metalics"
+    "pcjeweller": "consumer",         # "cupid" pulls it into pharma-health
+    "hfcl": "telecom",                # telecom equipment, not a housing-finance co
+    "pvrinox": "consumer",            # cinema operator, not "inox" capital goods
+    "solarindustries_bel": "capital-goods",  # explosives / defence, not solar power
+    "qualitypower": "capital-goods",  # electrical equipment, not a power producer
+    "cgpower": "capital-goods",
+}
+
+
 def classify(filename):
     low = filename.lower()
+    for k, sector in OVERRIDES.items():
+        if k in low:
+            return sector
     for sector, keys in SECTOR_KEYWORDS.items():
         if any(k in low for k in keys):
             return sector
